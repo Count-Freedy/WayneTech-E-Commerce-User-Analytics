@@ -2,8 +2,6 @@
 
 Welcome to the visual gallery of the WayneTech User Analytics platform and the Batman Storefront. 
 
-*(**Note to Developer**: Place your screenshot image files in a folder named `screenshots` in the root directory, and then update the file names below to match yours!)*
-
 ## 🦇 The Batman Storefront
 
 ### Store Home Page
