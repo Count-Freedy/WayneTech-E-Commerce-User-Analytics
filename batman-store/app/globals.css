@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-batman-black: #0a0a0a;
+  --color-batman-dark: #141414;
+  --color-batman-gray: #2d2d2d;
+  --color-batman-yellow: #f2c811;
+  --color-batman-yellow-hover: #d1ab0f;
+  --color-batman-text: #e5e5e5;
+  --color-batman-muted: #888888;
+}
+
+body {
+  background-color: var(--color-batman-black);
+  color: var(--color-batman-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-batman-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-batman-gray);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-batman-yellow);
+}
