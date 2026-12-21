@@ -12,6 +12,12 @@ This project is divided into three core subsystems working in tandem:
 2. **Analytics API (Port 5000)**: A robust Express.js/MongoDB backend that serves as the central nervous system. It receives high-volume telemetry from the storefront, sanitizes the payloads, extracts meaningful identifiers (like Target Tags and text), and stores them securely in the database.
 3. **WayneTech Dashboard (Port 3000)**: The command center for the Administrator. It fetches aggregated metrics from the API and renders breathtaking, PowerBI-style visualizations (via Recharts) inside a premium glassmorphism dark-mode UI.
 
+| Subsystem | Directory | Local URL | Start Command |
+| :--- | :--- | :--- | :--- |
+| **Analytics API** | `backend` | `http://localhost:5000` | `node server.js` |
+| **Batman Storefront** | `batman-store` | `http://localhost:4000` | `npm run dev -- -p 4000` |
+| **WayneTech Dashboard** | `frontend` | `http://localhost:3000` | `npm run dev -- --webpack` |
+
 ## 💻 Tech Stack
 
 - **Frontend**: Next.js 15, React 19, Tailwind CSS v4, Recharts
@@ -21,7 +27,7 @@ This project is divided into three core subsystems working in tandem:
 
 ## ✨ Key Features
 
-- **Precision X/Y Coordinate Heatmap**: A highly structured scatter plot that visualizes exact click coordinates on a grid. 
+- **Precision X/Y Coordinate Heatmap**: A highly structured scatter plot that visualizes exact click coordinates on a grid.
 - **Page-Specific Filtering**: The Heatmap strictly isolates data by URL to prevent overlapping noise from different pages.
 - **Scroll Depth Analysis**: Monitors exactly how far users scroll on each page to gauge engagement.
 - **Attention Span Metrics**: Calculates the average duration users spend analyzing specific gadgets (e.g., the Grapple Gun vs. Batarangs).
@@ -30,11 +36,16 @@ This project is divided into three core subsystems working in tandem:
 
 ## 🛠️ Getting Started (Local Development)
 
-To spin up the entire ecosystem, you must run all three applications simultaneously.
+To spin up the entire ecosystem, run all three applications simultaneously in separate terminals.
 
 ### 1. Database Setup
-Ensure your `.env` file in the `backend` folder contains your valid `MONGODB_URI`.
-*(Note: A `.gitignore` file has been provided to keep your `.env` safe from version control).*
+Create a `.env` file inside the `backend` folder with your MongoDB connection string:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+```
+
+*(Note: A `.gitignore` file has been provided to keep your `.env` safe from version control.)*
 
 ### 2. Booting the Backend API
 ```bash
@@ -48,7 +59,7 @@ node server.js
 ```bash
 cd batman-store
 npm install
-npm run dev -p 4000
+npm run dev -- -p 4000
 ```
 *Runs on http://localhost:4000*
 
@@ -56,13 +67,13 @@ npm run dev -p 4000
 ```bash
 cd frontend
 npm install
-npm run dev --webpack
+npm run dev -- --webpack
 ```
 *Runs on http://localhost:3000*
 
 ## 🗺️ How to Use the Heatmap
 
-The Heatmap Scanner in the WayneTech Dashboard is designed to be **strictly page-specific**. 
+The Heatmap Scanner in the WayneTech Dashboard is designed to be **strictly page-specific**.
 Because every page has a totally different layout and coordinate grid, overlaying clicks from the entire site into one chart would just create random noise.
 
 To view your telemetry:
@@ -72,6 +83,11 @@ To view your telemetry:
    - `http://localhost:4000/shop`
    - `http://localhost:4000/product/batarang-x1`
 4. Click **Execute Scan** to visualize all exact intercepts for that specific page.
+
+## 🔧 Quick Troubleshooting
+
+- **Storefront starts on port 3000 instead of 4000**: Confirm you included `--` before `-p 4000` (`npm run dev -- -p 4000`) so `npm` passes the port flag through to Next.js.
+- **No points appear on the Heatmap**: Verify the Analytics API (`backend`) is running, MongoDB is connected, and the URL typed into **Target Coordinate Area (URL)** matches the exact storefront URL without extra trailing slashes.
 
 ---
 *Created for the shadows. Engineered for precision.*
