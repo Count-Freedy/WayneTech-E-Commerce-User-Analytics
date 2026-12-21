@@ -90,4 +90,11 @@ To view your telemetry:
 - **No points appear on the Heatmap**: Verify the Analytics API (`backend`) is running, MongoDB is connected, and the URL typed into **Target Coordinate Area (URL)** matches the exact storefront URL without extra trailing slashes.
 
 ---
+
+## 👥 Contributors
+
+- [@Count-Freedy](https://github.com/Count-Freedy)
+- [@Tokisaki-Kurumi-dev](https://github.com/Tokisaki-Kurumi-dev)
+
+---
 *Created for the shadows. Engineered for precision.*
