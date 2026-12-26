@@ -18,6 +18,17 @@ This project is divided into three core subsystems working in tandem:
 | **Batman Storefront** | `batman-store` | `http://localhost:4000` | `npm run dev -- -p 4000` |
 | **WayneTech Dashboard** | `frontend` | `http://localhost:3000` | `npm run dev -- --webpack` |
 
+### 📐 System Architecture & Telemetry Flow
+
+```mermaid
+flowchart LR
+    U([Store Visitor]) -->|Clicks & Scrolls| S["Batman Storefront<br/>Next.js (Port 4000)<br/>+ tracker.js"]
+    S -->|POST Telemetry| A["Analytics API<br/>Express.js (Port 5000)"]
+    A -->|Sanitize & Store| DB[(MongoDB)]
+    DB -->|Aggregated Metrics| A
+    A -->|Query Metrics| D["WayneTech Dashboard<br/>Next.js + Recharts (Port 3000)"]
+```
+
 ## 💻 Tech Stack
 
 - **Frontend**: Next.js 15, React 19, Tailwind CSS v4, Recharts
